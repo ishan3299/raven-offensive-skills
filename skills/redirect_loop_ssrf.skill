@@ -1,0 +1,9 @@
+Skill: HTTP Redirect Loop SSRF
+Category: SSRF
+Payloads:
+  - Target URL pointing to an attacker-controlled endpoint that returns a 302 redirect back to the target's internal IP.
+Conditions: Blind SSRF scenarios where external requests are allowed but internal ones are filtered.
+Impact: Mapping internal network services, identifying open ports, and potential data exfiltration via timing attacks or behavioral differences.
+Detection: Observe timing differences when a redirect loop is initiated versus a standard request. Analyze status code variations (e.g., 500 vs 504).
+Mitigation: Disable following redirects in SSRF-prone functions or implement strict allowlists for redirect targets.
+References: PortSwigger Research (2025).

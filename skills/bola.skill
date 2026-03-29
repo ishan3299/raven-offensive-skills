@@ -1,0 +1,10 @@
+Skill: BOLA (Broken Object Level Authorization)
+Category: API
+Payloads:
+  - `GET /api/v1/user/123/profile` -> `GET /api/v1/user/124/profile`
+  - `PUT /api/v1/orders/ORD001` with ORD002's data.
+Conditions: APIs that expose endpoints that operate on objects based on user-supplied IDs without validating permissions.
+Impact: Large-scale data breaches, unauthorized data modification.
+Detection: Mapping API endpoints and testing for cross-user resource access with valid tokens from different sessions.
+Mitigation: Validate that the authenticated user has permission to access the specific object ID requested.
+References: OWASP API Security Top 10.

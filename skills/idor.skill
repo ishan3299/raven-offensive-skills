@@ -1,0 +1,10 @@
+Skill: IDOR (Insecure Direct Object Reference)
+Category: Web/API
+Payloads:
+  - Changing `user_id=123` to `user_id=124` in a GET/POST request.
+  - Modifying UUIDs or predictable resource identifiers in API endpoints.
+Conditions: Lack of proper authorization checks on the server-side before serving or modifying resources based on user-supplied IDs.
+Impact: Unauthorized access to sensitive user data, unauthorized modification/deletion of resources.
+Detection: Identifying resource-identifying parameters and testing with different user accounts or unauthenticated requests.
+Mitigation: Implementing robust server-side authorization checks and using non-predictable identifiers (e.g., UUIDs).
+References: OWASP Top 10.

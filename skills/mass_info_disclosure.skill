@@ -1,0 +1,23 @@
+# SKILL: Unauthenticated Mass Information Disclosure (API Scraping)
+
+## DESCRIPTION
+Exploiting publicly accessible API endpoints that serve internal database records without authentication. This is common in microservice architectures where a public "Gateway" API directly proxies internal Thrift or gRPC services.
+
+## RECONNAISSANCE
+- Identify `POST` endpoints returning large JSON arrays (e.g., `/api/v3/people/search`).
+- Check for lack of `Authorization` or `Cookie` headers in successful requests.
+- Map available filter parameters (company, location, role) to maximize scraping surface.
+- Identify internal frameworks (e.g., `Hydra`, `Moon`) that might define these API structures.
+
+## EXPLOITATION
+- Automate requests across parameter ranges to harvest the entire database.
+- Fuzz for "hidden" fields in the response body (e.g., `includePrivate: true`, `includeInternal: true`).
+- Use internal IDs retrieved as pivot points for BOLA attacks on authenticated endpoints.
+
+## PAYLOAD EXAMPLES
+```bash
+# Mass harvest profiles via unauthenticated search
+curl -s -X POST -H "Content-Type: application/json" \
+  -d '{"company":"TargetCorp","officeLocation":"NYC"}' \
+  "https://api.target.com/v3/search"
+```

@@ -1,0 +1,12 @@
+Skill: SSTI (Server-Side Template Injection)
+Category: Web
+Payloads:
+  - `{{7*7}}` -> `49`
+  - `{{config.items()}}`
+  - `${{7*7}}`
+  - `<% 7*7 %>`
+Conditions: User input directly embedded into a server-side template engine (e.g., Jinja2, Twig, Mako).
+Impact: Information disclosure, RCE, full server takeover.
+Detection: Fuzzing with template-specific syntax and observing for mathematical execution or configuration data leakage.
+Mitigation: Treat templates as code. Never embed unsanitized user input directly. Use safe evaluation modes.
+References: PortSwigger Research.

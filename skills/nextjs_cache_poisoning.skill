@@ -1,0 +1,9 @@
+Skill: Next.js Cache Poisoning
+Category: Framework/Cache
+Payloads:
+  - Request with specific headers (e.g., `x-forwarded-host`, `x-middleware-prefetch`) to trigger internal route resolution as data request.
+Conditions: Next.js versions vulnerable to middleware-related route confusion and server-side cache misconfiguration.
+Impact: Site-wide persistent XSS, sensitive data disclosure, or persistent DoS for all users hitting the poisoned cache.
+Detection: Test for header-based behavioral changes in route resolution. Check if cached responses reflect input from untrusted headers.
+Mitigation: Update Next.js to patched versions. Implement strict cache-control and restrict headers influencing cache keys.
+References: PortSwigger Research (2025).

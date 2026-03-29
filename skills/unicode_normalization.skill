@@ -1,0 +1,11 @@
+Skill: Unicode Normalization (Lost in Translation)
+Category: WAF/Filter Bypass
+Payloads: 
+  - K (U+212A Kelvins) -> normalized to 'K'
+  - ⓟ (U+24E3 Circled P) -> normalized to 'p'
+  - %ef%bc%9c (Full-width <) -> normalized to '<'
+Conditions: Discrepancy between WAF/Gateway normalization and Backend normalization (e.g., Cloudflare vs. Node.js).
+Impact: Bypass security filters (XSS, SQLi), Account Takeover (Username collisions).
+Detection: Fuzz parameters with a wide range of Unicode characters and observe normalization behavior in responses/reflection.
+Mitigation: Ensure consistent normalization across all layers of the stack. Prefer normalization before validation.
+References: PortSwigger Top 10 Web Hacking Techniques (2025).

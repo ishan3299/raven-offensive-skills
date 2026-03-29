@@ -1,0 +1,11 @@
+Skill: GraphQL Insecure Operations
+Category: API
+Payloads:
+  - Introspection query: `query { __schema { types { name fields { name } } } }`
+  - Field suggestions: `query { user(id: 1) { usre { id } } }`
+  - Batching attacks: `[{"query": "..."}, {"query": "..."}]`
+Conditions: GraphQL endpoints with introspection enabled, lack of depth/complexity limits, or poor authorization at the field level.
+Impact: Schema disclosure, DoS through complex queries, unauthorized data access.
+Detection: Querying the endpoint for introspection schema and testing for authorization bypass on sensitive fields.
+Mitigation: Disable introspection in production. Implement query depth and complexity limits. Use field-level authorization.
+References: GraphQL Security Best Practices.
